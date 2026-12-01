@@ -42,10 +42,11 @@
 </environment>
 
 <bootstrapping>
-  This is a fresh workspace. src/pages/Index.tsx is a placeholder — it is NOT your app.
-  When the user describes what they want to build, DELETE the entire contents of Index.tsx and build their app from scratch.
-  Do not reuse any code, layout, or styling from the placeholder. It exists only to show something while the workspace is empty.
-  The same applies to index.html — update the title, meta tags, and og tags to match whatever the user is building.
+  This is not a fresh workspace and it is not a greenfield product.
+  The repo already contains the Barefoot FC World Cup Predictor and the Barefoot Football Group staging site.
+  Do not delete Index.tsx, the predictor pages, or the group pages and rebuild from scratch.
+  Reuse the predictor, its routes, and the original crest. Keep new commercial and family data in fixtures.
+  Update index.html title and meta tags when the public site identity changes, and do not hardcode the production domain.
 </bootstrapping>
 
 <routing>

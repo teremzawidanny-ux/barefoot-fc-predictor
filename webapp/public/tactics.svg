@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 490" role="img" aria-labelledby="t"><title id="t">Passing and third-player run into the penalty area</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#f5d7bc" stroke-width="1.2"/></marker></defs>
+<path fill="#922b23" d="M0 0h650v490H0z"/>
+<g fill="none" stroke="#e7ad97" stroke-width="1.2" opacity=".56"><path d="M64 63h522v362H64zM195 63v118h260V63M266 63v49h118V63M295 63V47h60v16M272 181a63 63 0 0 0 106 0M64 368h522"/><path d="M85 168h480M85 268h480M170 73v340m102-340v340m106-340v340m102-340v340" opacity=".35" stroke-dasharray="2 7"/><circle cx="325" cy="147" r="2" fill="#e7ad97"/></g>
+<g fill="none" stroke="#f5d7bc" stroke-width="2.4" marker-end="url(#arrow)"><path d="M161 324l156-69"/><path d="M350 226l60-71"/><path d="M491 307Q530 240 466 161" stroke-dasharray="7 7"/></g>
+<g fill="#922b23" stroke="#fbebd4" stroke-width="2"><circle cx="140" cy="333" r="15"/><circle cx="336" cy="245" r="15"/><circle cx="480" cy="324" r="15"/></g>
+<g fill="none" stroke="#ef9d82" stroke-width="2.5"><path d="M237 211l17 17m0-17l-17 17m140 63l17 17m0-17l-17 17m47-123l17 17m0-17l-17 17"/><circle cx="165" cy="345" r="5" fill="#f5d7bc"/></g></svg>

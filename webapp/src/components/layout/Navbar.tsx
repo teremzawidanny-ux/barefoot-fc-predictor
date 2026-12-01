@@ -7,7 +7,7 @@ import { Participant } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
+  { label: 'Predictor', to: '/archive/predictor' },
   { label: 'Predictions', to: '/predictions' },
   { label: 'Leaderboard', to: '/leaderboard' },
   { label: 'Rules', to: '/rules' },
@@ -27,7 +27,7 @@ export function Navbar() {
     clearCurrentParticipant();
     setParticipant(null);
     setMobileOpen(false);
-    navigate('/');
+    navigate('/archive/predictor');
   }
 
   const isActive = (to: string) => {
@@ -41,7 +41,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link
-            to="/"
+            to="/archive/predictor"
             className="flex items-center gap-2.5 group"
             onClick={() => setMobileOpen(false)}
           >

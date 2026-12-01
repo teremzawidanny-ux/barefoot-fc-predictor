@@ -1,3 +1,7 @@
+# Barefoot Football Group
+
+Staging for Barefoot Football Group lives in this repo and reuses the World Cup predictor. The group site is the public front. The predictor stays at `/archive/predictor` and its original routes. Do not treat this as a new project, and do not write commercial or family data into the predictor database.
+
 # Barefoot FC World Cup Match Predictor
 
 A mobile-first web app for predicting World Cup knockout stage match scores.
