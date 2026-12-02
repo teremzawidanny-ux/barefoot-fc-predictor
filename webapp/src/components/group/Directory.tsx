@@ -24,7 +24,9 @@ export function ProgramDirectory({
     setParams(updated, { replace: true });
   }
 
-  const rows = area ? PROGRAMS.filter((program) => program.division === area) : PROGRAMS;
+  const rows = PROGRAMS.filter((program) =>
+    program.slug !== 'camps-development' && (!area || program.division === area)
+  );
   const showFeatured = showFilters && filter === 'All';
   const featured = FEATURED_SLUGS.map(getProgram).filter((program) => program !== undefined);
   const visible = rows.filter((program) => {
@@ -58,7 +60,7 @@ export function ProgramDirectory({
             <Link key={program.slug} to={programPath(program.slug)}>
               <span>{program.window}</span>
               <strong>{program.name}</strong>
-              {program.slug === 'spring-break-tryout-prep' && <span>{program.capacity}</span>}
+              {program.slug === 'spring-break-tryout-prep' && <span>{program.capacity} · {program.priceLabel}</span>}
               {program.slug === 'summer-with-coach-danny' && <span>{program.options.length} training options</span>}
             </Link>
           ))}

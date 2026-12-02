@@ -16,7 +16,7 @@ export interface Program {
   options: string[];
   schedule?: { label: string; detail: string }[];
   scheduleNote?: string;
-  simulatedRegistration: boolean;
+
 }
 
 const SUNSHINE_PARK = 'Sunshine Park, Jacksonville Beach';
@@ -32,7 +32,7 @@ const DUVAL_CALENDAR_URL = 'https://www.duvalschools.org/page/calendar2627';
 export const PROGRAMS: Program[] = [
   {
     slug: 'skill-speed',
-    name: 'Skill + Speed',
+    name: 'Holiday Skill + Speed',
     division: 'Performance',
     window: 'Dec 21 or 22–23',
     priceLabel: '$60 / $100',
@@ -42,7 +42,7 @@ export const PROGRAMS: Program[] = [
     specialization: 'Speed work is paired with decisions on the ball.',
     format: 'One or two afternoons, 2–3 pm',
     options: ['Dec 21 · $60', 'Dec 22–23 · $100'],
-    simulatedRegistration: true,
+
   },
   {
     slug: 'advanced-attacking',
@@ -56,21 +56,21 @@ export const PROGRAMS: Program[] = [
     specialization: 'A scrimmage follows the training so players can try those decisions under pressure.',
     format: 'Three mornings. Training 10 am–noon, scrimmage noon–1 pm.',
     options: ['Dec 21–23 · $175'],
-    simulatedRegistration: true,
+
   },
   {
     slug: 'striker-clinics',
-    name: 'Striker Clinics',
+    name: 'Holiday Striker Clinics',
     division: 'Performance',
-    window: 'December holiday block',
+    window: 'Dec 21–23, 2026',
     priceLabel: '$125 / $175',
-    capacity: '9 with Ryan, if confirmed',
+    capacity: 'Up to 9 players',
     fit: 'Forwards and attacking players seeking position-specific practice.',
     work: 'Work on movement across a defender, setting up the first touch, and finishing from different angles.',
     specialization: 'The work is organized around chances a striker sees in a match.',
-    format: 'Proposed two- or three-day holiday block. Session length pending.',
+    format: 'Two- and three-day options during the December 21–23 block, 3–5:30 pm daily.',
     options: ['Two-day proposal · $125', 'Three-day proposal · $175'],
-    simulatedRegistration: false,
+
   },
   {
     slug: 'private-training',
@@ -84,21 +84,22 @@ export const PROGRAMS: Program[] = [
     specialization: 'The session is shaped around one player or a small group with a shared need.',
     format: 'One-on-one or specialized small group. Duration and dates by arrangement.',
     options: ['Private · $60', 'Small group · Price by inquiry'],
-    simulatedRegistration: false,
+
   },
   {
     slug: 'futsal',
     name: 'Futsal',
     division: 'Development',
     window: 'Winter block',
+    venue: 'Jarboe Park, Neptune Beach',
     priceLabel: '$250 / block',
     capacity: 'Capacity varies by group',
     fit: 'Players building confidence and speed of play in tight spaces.',
     work: 'Practice receiving, supporting the ball and finding an exit when space closes.',
     specialization: 'The smaller format gives players repeated touches and decisions under pressure.',
-    format: 'Winter block in the Jacksonville Beaches area. Length and group times by inquiry.',
+    format: 'Winter futsal at Jarboe Park in Neptune Beach. Group times vary.',
     options: ['Winter block · $250'],
-    simulatedRegistration: false,
+
   },
   {
     slug: 'camps-development',
@@ -112,7 +113,7 @@ export const PROGRAMS: Program[] = [
     specialization: 'The training focus will be published for each format once confirmed.',
     format: 'Seasonal camps and future competitive formats. Duration pending.',
     options: ['Seasonal camps', 'Competitive development'],
-    simulatedRegistration: false,
+
   },
   {
     slug: 'summer-with-coach-danny',
@@ -128,7 +129,7 @@ export const PROGRAMS: Program[] = [
     format: 'Training runs May 31–June 25. June 28–30 is reserved for make-up sessions.',
     options: ['Option 1', 'Option 2', 'Option 3', 'Option 4'],
     scheduleNote: 'Group times and option details will be announced.',
-    simulatedRegistration: false,
+
   },
   {
     slug: 'sunshine-group',
@@ -144,7 +145,7 @@ export const PROGRAMS: Program[] = [
     format: 'Tuesdays, Wednesdays and Fridays from 5–6 pm at Sunshine Park.',
     options: ['Monthly Sunshine Group · $150'],
     scheduleNote: 'The Sunshine Group pauses in May, June, July and November, and during Duval spring break (March 15–19, 2027).',
-    simulatedRegistration: false,
+
   },
   {
     slug: 'saturday-skill-speed',
@@ -152,7 +153,7 @@ export const PROGRAMS: Program[] = [
     division: 'Performance',
     window: 'First & third Saturdays',
     venue: SUNSHINE_PARK,
-    priceLabel: 'Pricing to come',
+    priceLabel: '$60 (planned)',
     capacity: 'Group size to come',
     fit: 'Players looking to accelerate, change direction and stay in control of the ball at speed.',
     work: 'Pair quick feet and sharp changes of direction with receiving and dribbling at pace.',
@@ -164,7 +165,7 @@ export const PROGRAMS: Program[] = [
       { label: 'Third Saturday', detail: '9–11 am' },
     ],
     scheduleNote: 'Proposed Eastern times. First clinic date to come.',
-    simulatedRegistration: false,
+
   },
   {
     slug: 'monthly-striker-clinic',
@@ -184,7 +185,7 @@ export const PROGRAMS: Program[] = [
       { label: 'First-weekend Sunday', detail: '11:30 am–2 pm' },
     ],
     scheduleNote: 'Proposed Eastern times. First clinic date to come.',
-    simulatedRegistration: false,
+
   },
   {
     slug: 'spring-break-striker-clinics',
@@ -193,7 +194,7 @@ export const PROGRAMS: Program[] = [
     window: 'March 15–21, 2027',
     venue: SUNSHINE_PARK,
     schoolCalendar: DUVAL_CALENDAR_URL,
-    priceLabel: 'Pricing to come',
+    priceLabel: 'Planned: $125 / 2 days · $175 / 3 days',
     capacity: 'Group size to come',
     fit: 'Forwards and attacking players who want focused work throughout Duval spring break.',
     work: 'Get repeated chances to receive, create a shooting window and finish under pressure.',
@@ -215,7 +216,7 @@ export const PROGRAMS: Program[] = [
       { label: 'Weekend afternoon group · March 20–21', detail: '2:15–4:45 pm both days' },
     ],
     scheduleNote: 'Proposed Eastern times.',
-    simulatedRegistration: false,
+
   },
   {
     slug: 'spring-break-tryout-prep',
@@ -224,7 +225,7 @@ export const PROGRAMS: Program[] = [
     window: DUVAL_SPRING_BREAK,
     venue: SUNSHINE_PARK,
     schoolCalendar: DUVAL_CALENDAR_URL,
-    priceLabel: 'Pricing to come',
+    priceLabel: '$300',
     capacity: '12 players',
     fit: 'Competitive players preparing for club tryouts.',
     work: 'Practice receiving under pressure, defending and attacking in 1v1s, and making quick decisions in small-sided games.',
@@ -233,7 +234,7 @@ export const PROGRAMS: Program[] = [
     options: ['March 15–19 · Five-day camp'],
     schedule: [{ label: 'Monday–Friday', detail: '8–11 am daily' }],
     scheduleNote: 'Proposed Eastern times.',
-    simulatedRegistration: false,
+
   },
 ];
 
@@ -248,10 +249,4 @@ export function getProgram(slug: string | undefined): Program | undefined {
 
 export function programsIn(division: Division): Program[] {
   return PROGRAMS.filter((program) => program.division === division);
-}
-
-export function registrationStatus(program: Program): string {
-  return program.simulatedRegistration
-    ? 'Simulated registration available. Dates, venue and real availability pending confirmation.'
-    : 'Inquiry only. Availability and scheduling pending confirmation.';
 }

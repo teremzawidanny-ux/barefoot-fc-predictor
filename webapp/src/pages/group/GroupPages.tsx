@@ -118,11 +118,7 @@ export function GlobalPage() {
           href="/global/colombia-2028"
           action="View itinerary and estimate"
         />
-        <DivisionArticle
-          chapter="FUTURE EXPLORATION"
-          title="Europe and Africa"
-          text="Potential regions for future experiences. Destinations, partners and dates are open."
-        />
+
       </section>
     </>
   );
@@ -175,14 +171,14 @@ export function BarefootFcPage() {
       />
       <section className="divisions">
         <DivisionArticle
-          chapter="SEPARATE BOOKS"
-          title="Not a group product"
-          text="Training fees and travel estimates on this site are commercial. They are not donations to Barefoot FC. This page does not publish a registration, tax status, or account number."
+          chapter="COMMUNITY FOOTBALL"
+          title="Football in Cartagena"
+          text="Barefoot FC supports young players and coaches in Cartagena through local training and access to equipment."
         />
         <DivisionArticle
           chapter="ARCHIVE"
           title="World Cup predictor"
-          text="The 2026 prediction challenge remains available as a Barefoot FC archive. On this staging site it runs from a device fixture and does not open group registrations or charity accounts."
+          text="Explore the archived 2026 World Cup prediction challenge."
           href="/archive/predictor"
           action="Open the archived predictor"
         />

@@ -1,26 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Hero, usePageTitle } from '@/components/group/Chrome';
-import { getProgram, registrationStatus } from '@/group/programs';
+import { getProgram } from '@/group/programs';
 import { useShortlist } from '@/group/useShortlist';
-import { simulateStagingAction, simulationCopy, type SimulationKind, type SimulationReceipt } from '@/group/simulation';
 
 export function ProgramPage() {
   const { slug } = useParams();
   const program = getProgram(slug);
+  const [params] = useSearchParams();
+  const requested = Number(params.get('option'));
+  const initialOption = program && Number.isInteger(requested) && program.options[requested] ? requested : 0;
   usePageTitle(program?.name ?? 'Program');
   const shortlist = useShortlist();
-  const [optionIndex, setOptionIndex] = useState(0);
+  const [optionIndex, setOptionIndex] = useState(initialOption);
   const [feedback, setFeedback] = useState('');
-  const [receipt, setReceipt] = useState<SimulationReceipt | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    setOptionIndex(0);
+    setOptionIndex(initialOption);
     setFeedback('');
-    setReceipt(null);
-  }, [slug]);
-  const actionRef = useRef<HTMLButtonElement>(null);
+  }, [slug, initialOption]);
 
   if (!program) {
     return (
@@ -34,23 +32,7 @@ export function ProgramPage() {
   }
 
   const current = program;
-  const kind: SimulationKind = current.simulatedRegistration ? 'registration' : 'inquiry';
-  const copy = simulationCopy(kind);
-  const selected = current.options[optionIndex] ?? current.options[0];
   const saved = shortlist.has(current.slug, optionIndex);
-
-  function openReview() {
-    setReceipt(null);
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    dialog.showModal();
-    dialog.querySelector<HTMLButtonElement>('.close')?.focus();
-  }
-
-  function confirm() {
-    setReceipt(simulateStagingAction(kind, selected));
-    dialogRef.current?.querySelector<HTMLButtonElement>('.close')?.focus();
-  }
 
   function toggleSave() {
     const result = shortlist.toggle(current.slug, optionIndex);
@@ -73,7 +55,7 @@ export function ProgramPage() {
         <div className="editorial">
           <h2>Who it’s for</h2>
           <p>{current.fit}</p>
-          <h2>What makes it specialized</h2>
+          <h2>Training focus</h2>
           <p>{current.specialization}</p>
           <h2>Format and duration</h2>
           <p>{current.format}</p>
@@ -99,7 +81,6 @@ export function ProgramPage() {
             {current.venue && <div><dt>Where</dt><dd>{current.venue}</dd></div>}
             <div><dt>Price (USD)</dt><dd>{current.priceLabel}</dd></div>
             <div><dt>Group capacity</dt><dd>{current.capacity}</dd></div>
-            <div><dt>Registration status</dt><dd>{registrationStatus(current)}</dd></div>
           </dl>
           <label htmlFor="format">Select a format</label>
           <select
@@ -115,31 +96,14 @@ export function ProgramPage() {
             ))}
           </select>
           <div className="booking-actions">
-            <button ref={actionRef} className="btn" type="button" onClick={openReview}>
-              {current.simulatedRegistration ? 'Simulate registration' : 'Preview inquiry'}
-            </button>
-            <button className="secondary" type="button" onClick={toggleSave}>
+            <button className="btn" type="button" onClick={toggleSave}>
               {saved ? 'Remove from shortlist' : 'Save to shortlist'}
             </button>
           </div>
+          <p className="note">Saved on this device. Registration opens separately.</p>
           <p id="feedback" role="status">{feedback}</p>
         </aside>
       </section>
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="panel-title"
-        onClose={() => actionRef.current?.focus()}
-      >
-        <button className="close" type="button" aria-label="Close" onClick={() => dialogRef.current?.close()}>
-          ×
-        </button>
-        <h2 id="panel-title">{receipt ? copy.receiptTitle : copy.title}</h2>
-        <p>{receipt ? receipt.optionLabel : `${selected} · Sample Player and Sample Guardian`}</p>
-        <p className="note">{receipt ? receipt.statement : copy.note}</p>
-        {receipt ? null : (
-          <button className="btn" type="button" onClick={confirm}>{copy.confirm}</button>
-        )}
-      </dialog>
     </>
   );
 }

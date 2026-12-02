@@ -64,7 +64,7 @@ export default function ApparelPage() {
       </section>
       <section className="apparel-range" aria-labelledby="apparel-range-title">
         <h2 id="apparel-range-title">First Touch Tracksuit</h2>
-        <div className="apparel-cards">
+        <div className="apparel-feature">
           <article>
             <figure className="apparel-photo">
               <img

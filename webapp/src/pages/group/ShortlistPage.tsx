@@ -35,7 +35,7 @@ export function ShortlistPage() {
         <div id="saved-list" ref={listRef}>
           {items.length === 0 ? 'Your shortlist is empty.' : items.map((item, index) => (
             <div className="saved-row" key={item.id}>
-              <Link to={`/programs/${item.slug}`}>{item.name}</Link>
+              <Link to={`/programs/${item.slug}?option=${item.optionIndex}`}>{item.name}</Link>
               <span>{item.optionLabel}</span>
               <button
                 className="secondary"
