@@ -13,12 +13,13 @@ export function GroupHomePage() {
         lede="Specialized training for competitive players. Work on the decisions your position demands, from the first look over your shoulder to the run that opens a finish."
         actions={(
           <>
-            <a className="btn" href="#programs">Find a program</a>
+            <Link className="btn" to="/#programs">Find a clinic or training session</Link>
             <Link className="textlink" to="/coaching">Meet Coach Danny</Link>
           </>
         )}
         art={<TacticsArt />}
       />
+      <ProgramDirectory title="Jacksonville clinics and training" showFilters />
       <section className="divisions" aria-label="Training divisions">
         <DivisionArticle
           chapter="POSITION-SPECIFIC TRAINING"
@@ -35,7 +36,6 @@ export function GroupHomePage() {
           action="Explore Development"
         />
       </section>
-      <ProgramDirectory title="Training fixtures" showFilters />
       <section className="global">
         <div>
           <div className="chapter">BAREFOOT GLOBAL</div>
@@ -46,7 +46,15 @@ export function GroupHomePage() {
           <Link className="btn light" to="/global/colombia-2028">Explore Colombia 2028</Link>
           <p className="note"><Link className="textlink" to="/global">About Barefoot Global</Link></p>
         </div>
-        <AtlasArt />
+        <AtlasArt lazy />
+      </section>
+      <section className="apparel-teaser" aria-labelledby="apparel-teaser-title">
+        <div>
+          <div className="chapter">BAREFOOT APPAREL</div>
+          <h2 id="apparel-teaser-title">The Redline Tracksuit</h2>
+          <p>Racing red, checkerboard tape and a relaxed track fit.</p>
+        </div>
+        <Link className="btn" to="/apparel">Explore apparel</Link>
       </section>
       <section className="divisions closing" aria-label="Coaching and community">
         <DivisionArticle
@@ -57,7 +65,7 @@ export function GroupHomePage() {
           action="Coaching and methodology"
         />
         <article className="heritage">
-          <img src="/barefoot-fc-logo.jpg" alt="Original Barefoot FC crest" />
+          <img src="/barefoot-fc-logo.jpg" alt="Original Barefoot FC crest" loading="lazy" decoding="async" />
           <div>
             <div className="chapter">COMMUNITY</div>
             <h3>Barefoot FC</h3>

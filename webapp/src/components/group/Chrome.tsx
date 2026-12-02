@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useShortlist } from '@/group/useShortlist';
 
 const NAV = [
@@ -7,6 +7,7 @@ const NAV = [
   { label: 'Development', to: '/development' },
   { label: 'Global', to: '/global' },
   { label: 'Coaching', to: '/coaching' },
+  { label: 'Apparel', to: '/apparel' },
   { label: 'Barefoot FC', to: '/barefoot-fc' },
 ];
 
@@ -35,7 +36,18 @@ export function GroupLayout() {
     link.rel = 'canonical';
     link.href = `${base}${location.pathname}`;
     if (!existing) document.head.appendChild(link);
+    return () => link.remove();
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (location.hash === '#programs') {
+      const directory = document.getElementById('programs');
+      directory?.focus({ preventScroll: true });
+      directory?.scrollIntoView();
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="bfg">
@@ -62,7 +74,7 @@ export function SiteHeader() {
       </Link>
       <nav aria-label="Main navigation">
         {NAV.map((item) => (
-          <Link key={item.to} to={item.to}>{item.label}</Link>
+          <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
         ))}
       </nav>
       <Link className="navcta" to="/shortlist">
@@ -123,14 +135,19 @@ export function TacticsArt() {
   );
 }
 
-export function AtlasArt() {
+export function AtlasArt({ lazy = false }: { lazy?: boolean } = {}) {
   return (
     <figure className="atlas">
       <div className="arthead">
         <span>BAREFOOT GLOBAL</span>
         <span>FIELD ATLAS</span>
       </div>
-      <img src="/atlas.svg" alt="Globe connecting Jacksonville, Cartagena and Medellín" />
+      <img
+        src="/atlas.svg"
+        alt="Globe connecting Jacksonville, Cartagena and Medellín"
+        loading={lazy ? 'lazy' : 'eager'}
+        decoding="async"
+      />
       <figcaption>
         <span>Jacksonville / Cartagena / Medellín</span>
         <span>FL — CO</span>

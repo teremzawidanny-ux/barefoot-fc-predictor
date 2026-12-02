@@ -1,51 +1,29 @@
-import { useEffect } from 'react';
+import { lazy, Suspense } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route, useLocation, Outlet } from 'react-router-dom';
-import { Navbar } from '@/components/layout/Navbar';
-import { ArchiveBanner } from '@/components/layout/ArchiveBanner';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { GroupLayout } from '@/components/group/Chrome';
 import { BarefootFcPage, CoachingPage, DivisionPage, GlobalPage, GroupHomePage } from './pages/group/GroupPages';
 import { ColombiaPage } from './pages/group/ColombiaPage';
 import { ProgramPage } from './pages/group/ProgramPage';
 import { ShortlistPage } from './pages/group/ShortlistPage';
-import Home from './pages/Home';
-import Join from './pages/Join';
-import Login from './pages/Login';
-import Predictions from './pages/Predictions';
-import PredictionForm from './pages/PredictionForm';
-import Leaderboard from './pages/Leaderboard';
-import Rules from './pages/Rules';
-import Admin from './pages/Admin';
 import NotFound from './pages/NotFound';
-import { verifySession } from './lib/storage';
 
 const queryClient = new QueryClient();
-
-function PredictorLayout() {
-  const location = useLocation();
-  const isAdmin = location.pathname === '/admin';
-
-  useEffect(() => {
-    document.title = 'Archived World Cup Predictor · Barefoot FC';
-  }, []);
-
-  return (
-    <>
-      <ArchiveBanner />
-      {isAdmin ? null : <Navbar />}
-      <Outlet />
-    </>
-  );
-}
+const PredictorLayout = lazy(() => import('./archive/PredictorLayout'));
+const Home = lazy(() => import('./pages/Home'));
+const Join = lazy(() => import('./pages/Join'));
+const Login = lazy(() => import('./pages/Login'));
+const Predictions = lazy(() => import('./pages/Predictions'));
+const PredictionForm = lazy(() => import('./pages/PredictionForm'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+const Rules = lazy(() => import('./pages/Rules'));
+const Admin = lazy(() => import('./pages/Admin'));
+const ApparelPage = lazy(() => import('./pages/group/ApparelPage'));
 
 const App = () => {
-  useEffect(() => {
-    verifySession();
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -60,11 +38,20 @@ const App = () => {
               <Route path="/global" element={<GlobalPage />} />
               <Route path="/global/colombia-2028" element={<ColombiaPage />} />
               <Route path="/coaching" element={<CoachingPage />} />
+              <Route path="/apparel" element={(
+                <Suspense fallback={<p className="route-status" role="status">Loading apparel…</p>}>
+                  <ApparelPage />
+                </Suspense>
+              )} />
               <Route path="/barefoot-fc" element={<BarefootFcPage />} />
               <Route path="/programs/:slug" element={<ProgramPage />} />
               <Route path="/shortlist" element={<ShortlistPage />} />
             </Route>
-            <Route element={<PredictorLayout />}>
+            <Route element={(
+              <Suspense fallback={<p className="route-status" role="status">Loading the predictor archive…</p>}>
+                <PredictorLayout />
+              </Suspense>
+            )}>
               <Route path="/archive/predictor" element={<Home />} />
               <Route path="/join" element={<Join />} />
               <Route path="/login" element={<Login />} />

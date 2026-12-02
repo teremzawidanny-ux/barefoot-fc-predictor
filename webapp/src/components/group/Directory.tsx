@@ -26,10 +26,10 @@ export function ProgramDirectory({
   const rows = area ? PROGRAMS.filter((program) => program.division === area) : PROGRAMS;
 
   return (
-    <section id="programs" className="directory">
+    <section id="programs" className="directory" aria-labelledby="programs-title" tabIndex={-1}>
       <div className="chapter">JACKSONVILLE TRAINING</div>
       <div className="sectionhead">
-        <h2>{title}</h2>
+        <h2 id="programs-title">{title}</h2>
         {showFilters ? (
           <div className="filters" aria-label="Program filters">
             {FILTERS.map((name) => (

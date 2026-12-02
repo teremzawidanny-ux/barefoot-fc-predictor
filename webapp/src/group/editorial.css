@@ -70,3 +70,39 @@ body.bfg-active .bfg #panel-title {
   .bfg .place-list { grid-template-columns: minmax(0, 1fr); }
   .bfg .identity strong { font-size: 24px; }
 }
+
+.bfg header nav a,
+.bfg .filters button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.bfg header nav a[aria-current='page'] {
+  color: #922b23;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.bfg .directory:focus {
+  outline: none;
+}
+
+.bfg .apparel-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 32px 5%;
+  padding: 24px 0;
+  border-block: 1px solid #b8b3a5;
+}
+
+.bfg .apparel-teaser h2 {
+  margin: 6px 0;
+}
+
+.route-status {
+  margin: 2rem 5%;
+}
