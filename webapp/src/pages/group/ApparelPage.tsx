@@ -28,8 +28,42 @@ export default function ApparelPage() {
           />
         </figure>
       </section>
+      <section className="apparel-range training-tops" id="training-tops" aria-labelledby="training-tops-title">
+        <h2 id="training-tops-title">Youth training tops</h2>
+        <p>Lightweight mesh concepts in Barefoot’s red, black and bone.</p>
+        <figure className="apparel-photo">
+          <img
+            src="/apparel/youth-training-tops.webp"
+            alt="Three Barefoot youth training tops in red with checkerboard shoulders, black with a tonal footprint, and bone with red piping"
+            width="1536"
+            height="760"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <ul className="training-colorways" aria-label="Training top colorways">
+          <li><strong>Redline</strong><span>Red / ivory</span></li>
+          <li><strong>Shadow</strong><span>Black / bone</span></li>
+          <li><strong>Bone</strong><span>Bone / red</span></li>
+        </ul>
+        <figure className="apparel-photo">
+          <img
+            src="/apparel/youth-training-tops-club.webp"
+            alt="Three Barefoot training tops with a red chest band, an offset black panel on bone, and black shoulders on tonal red"
+            width="1536"
+            height="760"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <ul className="training-colorways" aria-label="Additional training top concepts">
+          <li><strong>Club Stripe</strong><span>Black / red</span></li>
+          <li><strong>Off-Center</strong><span>Bone / black</span></li>
+          <li><strong>Red Jacquard</strong><span>Red / black</span></li>
+        </ul>
+      </section>
       <section className="apparel-range" aria-labelledby="apparel-range-title">
-        <h2 id="apparel-range-title">More from Barefoot</h2>
+        <h2 id="apparel-range-title">First Touch Tracksuit</h2>
         <div className="apparel-cards">
           <article>
             <figure className="apparel-photo">
@@ -42,22 +76,7 @@ export default function ApparelPage() {
                 decoding="async"
               />
             </figure>
-            <h3>First Touch Tracksuit</h3>
             <p>Matte midnight plum, tonal footprints and a two-way brass zipper.</p>
-          </article>
-          <article>
-            <figure className="apparel-photo">
-              <img
-                src="/apparel/training-shirts.webp"
-                alt="Black and bone Barefoot training shirts with red seam accents"
-                width="1536"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <h3>Training Shirts</h3>
-            <p>Lightweight mesh in black and bone.</p>
           </article>
         </div>
       </section>

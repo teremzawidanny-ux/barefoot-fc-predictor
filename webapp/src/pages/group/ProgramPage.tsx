@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Hero, usePageTitle } from '@/components/group/Chrome';
-import { getProgram, registrationStatus } from '@/group/programs';
+import { DUVAL_CALENDAR_URL, DUVAL_SPRING_BREAK, getProgram, registrationStatus } from '@/group/programs';
 import { useShortlist } from '@/group/useShortlist';
 import { simulateStagingAction, simulationCopy, type SimulationKind, type SimulationReceipt } from '@/group/simulation';
 
@@ -27,7 +27,7 @@ export function ProgramPage() {
       <Hero
         kicker="TRAINING PROGRAMS"
         title="Program not listed."
-        lede="That session is not in the staging fixture."
+        lede="Browse the training directory for current clinics and programs."
         actions={<Link className="textlink" to="/#programs">All training programs</Link>}
       />
     );
@@ -77,11 +77,25 @@ export function ProgramPage() {
           <p>{current.specialization}</p>
           <h2>Format and duration</h2>
           <p>{current.format}</p>
+          {current.schedule && (
+            <>
+              <h2>Schedule</h2>
+              <dl className="program-schedule">
+                {current.schedule.map(({ label, detail }) => (
+                  <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>
+                ))}
+              </dl>
+            </>
+          )}
+          {current.scheduleNote && <p>{current.scheduleNote}</p>}
+          {current.window === DUVAL_SPRING_BREAK && (
+            <a className="textlink" href={DUVAL_CALENDAR_URL}>Duval County school calendar</a>
+          )}
         </div>
         <aside className="booking" aria-label="Program options">
           <h2>Session options</h2>
           <dl className="facts">
-            <div><dt>Window</dt><dd>{current.window}</dd></div>
+            <div><dt>When</dt><dd>{current.window}</dd></div>
             <div><dt>Price (USD)</dt><dd>{current.priceLabel}</dd></div>
             <div><dt>Group capacity</dt><dd>{current.capacity}</dd></div>
             <div><dt>Registration status</dt><dd>{registrationStatus(current)}</dd></div>

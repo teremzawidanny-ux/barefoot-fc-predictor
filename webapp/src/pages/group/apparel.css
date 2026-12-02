@@ -88,3 +88,36 @@
     grid-row: 1;
   }
 }
+
+.bfg .training-tops {
+  margin-bottom: 42px;
+}
+
+.bfg .training-tops > p {
+  margin: 8px 0 16px;
+}
+
+.bfg .training-colorways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.bfg .training-colorways li {
+  padding: 10px 0;
+  border-bottom: 1px solid #b8b3a5;
+  text-align: center;
+}
+
+.bfg .training-colorways span {
+  display: block;
+  color: #665d51;
+  font-size: .875rem;
+}
+
+.bfg .training-colorways + .apparel-photo {
+  margin-top: 24px;
+}

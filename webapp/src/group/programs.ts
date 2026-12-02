@@ -12,8 +12,13 @@ export interface Program {
   specialization: string;
   format: string;
   options: string[];
+  schedule?: { label: string; detail: string }[];
+  scheduleNote?: string;
   simulatedRegistration: boolean;
 }
+
+export const DUVAL_SPRING_BREAK = 'March 15–19, 2027';
+export const DUVAL_CALENDAR_URL = 'https://www.duvalschools.org/page/calendar2627';
 
 export const PROGRAMS: Program[] = [
   {
@@ -48,7 +53,7 @@ export const PROGRAMS: Program[] = [
     slug: 'striker-clinics',
     name: 'Striker Clinics',
     division: 'Performance',
-    window: 'Holiday block',
+    window: 'December holiday block',
     priceLabel: '$125 / $175',
     capacity: '9 with Ryan, if confirmed',
     fit: 'Forwards and attacking players seeking position-specific practice.',
@@ -98,6 +103,108 @@ export const PROGRAMS: Program[] = [
     specialization: 'The training focus will be published for each format once confirmed.',
     format: 'Seasonal camps and future competitive formats. Duration pending.',
     options: ['Seasonal camps', 'Competitive development'],
+    simulatedRegistration: false,
+  },
+  {
+    slug: 'summer-with-coach-danny',
+    name: 'Summer with Coach Danny',
+    division: 'Development',
+    window: 'May 31–June 25, 2027',
+    priceLabel: '$250 / block (planned)',
+    capacity: '10 per group (planned)',
+    fit: 'Players who want regular touches and competitive games over the summer.',
+    work: 'Build ball control, 1v1 confidence and decision-making through four weeks of summer training.',
+    specialization: 'Players can choose from four training options.',
+    format: 'Training runs May 31–June 25. June 28–30 is reserved for make-up sessions.',
+    options: ['Option 1', 'Option 2', 'Option 3', 'Option 4'],
+    scheduleNote: 'Group times and option details will be announced.',
+    simulatedRegistration: false,
+  },
+  {
+    slug: 'sunshine-group',
+    name: 'Sunshine Group',
+    division: 'Development',
+    window: 'Tue, Wed & Fri · 5–6 pm',
+    priceLabel: '$150 / month',
+    capacity: 'Group size to come',
+    fit: 'Players looking for regular training in Jacksonville Beach.',
+    work: 'Work on first touch, ball control and decisions under pressure in a consistent group.',
+    specialization: 'Train three evenings a week with the same group.',
+    format: 'Tuesdays, Wednesdays and Fridays from 5–6 pm at Sunshine Park.',
+    options: ['Monthly Sunshine Group · $150'],
+    simulatedRegistration: false,
+  },
+  {
+    slug: 'saturday-skill-speed',
+    name: 'Saturday Skill + Speed',
+    division: 'Performance',
+    window: 'First & third Saturdays',
+    priceLabel: 'Pricing to come',
+    capacity: 'Group size to come',
+    fit: 'Players looking to accelerate, change direction and stay in control of the ball at speed.',
+    work: 'Pair quick feet and sharp changes of direction with receiving and dribbling at pace.',
+    specialization: 'Speed drills lead into decisions with the ball.',
+    format: 'Recurring Saturday clinics on the first and third Saturdays of each month.',
+    options: ['First Saturday', 'Third Saturday'],
+    schedule: [
+      { label: 'First Saturday', detail: '9–10 am' },
+      { label: 'Third Saturday', detail: '9–10 am' },
+    ],
+    scheduleNote: 'Proposed Eastern times. Venue and opening date to come.',
+    simulatedRegistration: false,
+  },
+  {
+    slug: 'monthly-striker-clinic',
+    name: 'Monthly Striker Clinic',
+    division: 'Performance',
+    window: 'First weekend of each month',
+    priceLabel: 'Pricing to come',
+    capacity: 'Group size to come',
+    fit: 'Forwards and attacking players who want more repetitions in front of goal.',
+    work: 'Practice creating separation, timing runs and finishing quickly under pressure.',
+    specialization: 'Sessions use match situations that put the striker in position to finish.',
+    format: 'A recurring clinic on the first weekend of each month.',
+    options: ['First-weekend clinic'],
+    schedule: [
+      { label: 'First-weekend Saturday', detail: '10:30 am–12:30 pm' },
+      { label: 'First-weekend Sunday', detail: '10:30 am–12:30 pm' },
+    ],
+    scheduleNote: 'Proposed Eastern times. Venue and opening date to come.',
+    simulatedRegistration: false,
+  },
+  {
+    slug: 'spring-break-striker-clinics',
+    name: 'Spring Break Striker Clinics',
+    division: 'Performance',
+    window: DUVAL_SPRING_BREAK,
+    priceLabel: 'Pricing to come',
+    capacity: 'Group size to come',
+    fit: 'Forwards and attacking players who want focused work throughout Duval spring break.',
+    work: 'Get repeated chances to receive, create a shooting window and finish under pressure.',
+    specialization: 'Two clinic blocks cover all five weekdays, with a different finishing focus in each block.',
+    format: 'A three-day block Monday–Wednesday and a two-day block Thursday–Friday.',
+    options: ['March 15–17 · Three-day block', 'March 18–19 · Two-day block'],
+    schedule: [
+      { label: 'March 15–17 · Movement and finishing', detail: '1:30–3:30 pm daily' },
+      { label: 'March 18–19 · First touch and finishing under pressure', detail: '1:30–3:30 pm daily' },
+    ],
+    scheduleNote: 'Proposed Eastern times. Venue to come.',
+    simulatedRegistration: false,
+  },
+  {
+    slug: 'spring-break-tryout-prep',
+    name: 'Spring Break Advanced Tryout Prep Camp',
+    division: 'Performance',
+    window: DUVAL_SPRING_BREAK,
+    priceLabel: 'Pricing to come',
+    capacity: '12 players',
+    fit: 'Competitive players preparing for club tryouts.',
+    work: 'Practice receiving under pressure, defending and attacking in 1v1s, and making quick decisions in small-sided games.',
+    specialization: 'The group is capped at 12 players so each player gets repeated reps and coaching feedback.',
+    format: 'A five-morning camp during Duval spring break.',
+    options: ['March 15–19 · Five-day camp'],
+    schedule: [{ label: 'Monday–Friday', detail: '9 am–noon daily' }],
+    scheduleNote: 'Proposed Eastern times. Venue to come.',
     simulatedRegistration: false,
   },
 ];

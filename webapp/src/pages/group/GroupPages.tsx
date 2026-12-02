@@ -19,7 +19,7 @@ export function GroupHomePage() {
         )}
         art={<TacticsArt />}
       />
-      <ProgramDirectory title="Jacksonville clinics and training" showFilters />
+      <ProgramDirectory title="Jacksonville training schedule" showFilters />
       <section className="divisions" aria-label="Training divisions">
         <DivisionArticle
           chapter="POSITION-SPECIFIC TRAINING"
@@ -52,7 +52,7 @@ export function GroupHomePage() {
         <div>
           <div className="chapter">BAREFOOT APPAREL</div>
           <h2 id="apparel-teaser-title">The Redline Tracksuit</h2>
-          <p>Racing red, checkerboard tape and a relaxed track fit.</p>
+          <p>Explore the racing-red tracksuit and six youth training top concepts.</p>
         </div>
         <Link className="btn" to="/apparel">Explore apparel</Link>
       </section>

@@ -108,3 +108,64 @@ body.bfg-active .bfg #panel-title {
 .route-status {
   margin: 2rem 5%;
 }
+
+.bfg .featured-programs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.bfg .featured-programs a {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  border: 1px solid #d3c6bc;
+  border-top: 3px solid #a82d20;
+  background: #fffdf8;
+  padding: 16px;
+}
+
+.bfg .featured-programs a:hover {
+  background: #f3ebe2;
+}
+
+.bfg .featured-programs strong {
+  font: 400 clamp(21px, 2.4vw, 31px)/1.1 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.bfg .featured-programs span {
+  color: #714337;
+  font-size: .875rem;
+}
+
+.bfg .program-schedule {
+  margin: 0 0 16px;
+  border-top: 1px solid #c8c9be;
+}
+
+.bfg .program-schedule div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #c8c9be;
+}
+
+.bfg .program-schedule dt {
+  font-weight: 700;
+}
+
+.bfg .program-schedule dd {
+  margin: 0;
+  color: #494e47;
+}
+
+@media (max-width: 680px) {
+  .bfg .featured-programs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

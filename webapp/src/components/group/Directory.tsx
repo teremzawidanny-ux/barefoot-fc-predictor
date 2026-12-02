@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { PROGRAMS, programPath, type Division } from '@/group/programs';
+import { PROGRAMS, getProgram, programPath, type Division } from '@/group/programs';
 
+const FEATURED_SLUGS = ['spring-break-tryout-prep', 'spring-break-striker-clinics', 'summer-with-coach-danny'];
 const FILTERS = ['All', 'Performance', 'Development'] as const;
 
 export function ProgramDirectory({
@@ -24,10 +25,15 @@ export function ProgramDirectory({
   }
 
   const rows = area ? PROGRAMS.filter((program) => program.division === area) : PROGRAMS;
+  const showFeatured = showFilters && filter === 'All';
+  const featured = FEATURED_SLUGS.map(getProgram).filter((program) => program !== undefined);
+  const visible = rows.filter((program) => {
+    if (showFeatured) return !FEATURED_SLUGS.includes(program.slug);
+    return !showFilters || program.division === filter;
+  });
 
   return (
     <section id="programs" className="directory" aria-labelledby="programs-title" tabIndex={-1}>
-      <div className="chapter">JACKSONVILLE TRAINING</div>
       <div className="sectionhead">
         <h2 id="programs-title">{title}</h2>
         {showFilters ? (
@@ -46,24 +52,27 @@ export function ProgramDirectory({
           </div>
         ) : null}
       </div>
-      <div className="list">
-        {rows.map((program) => {
-          const hidden = showFilters && filter !== 'All' && program.division !== filter;
-          return (
-            <Link
-              key={program.slug}
-              className="row"
-              data-area={program.division}
-              hidden={hidden}
-              to={programPath(program.slug)}
-            >
+      {showFeatured && (
+        <div className="featured-programs" aria-label="Spring and summer 2027">
+          {featured.map((program) => (
+            <Link key={program.slug} to={programPath(program.slug)}>
+              <span>{program.window}</span>
               <strong>{program.name}</strong>
-              <small className="date">{program.window}</small>
-              <small className="price">{program.priceLabel}</small>
-              <span className="arrow" aria-hidden="true" />
+              {program.slug === 'spring-break-tryout-prep' && <span>{program.capacity}</span>}
+              {program.slug === 'summer-with-coach-danny' && <span>{program.options.length} training options</span>}
             </Link>
-          );
-        })}
+          ))}
+        </div>
+      )}
+      <div className="list">
+        {visible.map((program) => (
+          <Link key={program.slug} className="row" data-area={program.division} to={programPath(program.slug)}>
+            <strong>{program.name}</strong>
+            <small className="date">{program.window}</small>
+            <small className="price">{program.priceLabel}</small>
+            <span className="arrow" aria-hidden="true" />
+          </Link>
+        ))}
       </div>
     </section>
   );
