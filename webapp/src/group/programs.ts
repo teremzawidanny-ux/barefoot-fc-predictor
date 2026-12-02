@@ -22,6 +22,7 @@ const SUNSHINE_PARK = 'Sunshine Park, Jacksonville Beach';
 const SPRING_BREAK_STRIKER_SLOTS = [
   { label: 'Midday group', detail: '11:30 am–2 pm daily' },
   { label: 'Afternoon group', detail: '2:15–4:45 pm daily' },
+  { label: 'Evening group', detail: '5–7:30 pm daily' },
 ];
 
 export const DUVAL_SPRING_BREAK = 'March 15–19, 2027';
@@ -141,6 +142,7 @@ export const PROGRAMS: Program[] = [
     specialization: 'Train three evenings a week with the same group.',
     format: 'Tuesdays, Wednesdays and Fridays from 5–6 pm at Sunshine Park.',
     options: ['Monthly Sunshine Group · $150'],
+    scheduleNote: 'The Sunshine Group pauses in May, June, July and November, and during Duval spring break (March 15–19, 2027).',
     simulatedRegistration: false,
   },
   {
@@ -194,12 +196,14 @@ export const PROGRAMS: Program[] = [
     fit: 'Forwards and attacking players who want focused work throughout Duval spring break.',
     work: 'Get repeated chances to receive, create a shooting window and finish under pressure.',
     specialization: 'The Monday–Wednesday block focuses on movement and finishing. The Thursday–Friday block adds first touch and finishing under pressure.',
-    format: 'Choose the three-day block (March 15–17) or two-day block (March 18–19), then pick a group. Both groups train for 2½ hours each day.',
+    format: 'Three groups train every day of spring break for 2½ hours each. Pick one daily time for either the three-day block (March 15–17) or the two-day block (March 18–19).',
     options: [
-      'March 15–17 · Afternoon group',
-      'March 18–19 · Afternoon group',
-      'March 15–17 · Midday group',
-      'March 18–19 · Midday group',
+      'March 15–17 · 3 days · Afternoon group',
+      'March 18–19 · 2 days · Afternoon group',
+      'March 15–17 · 3 days · Midday group',
+      'March 18–19 · 2 days · Midday group',
+      'March 15–17 · 3 days · Evening group',
+      'March 18–19 · 2 days · Evening group',
     ],
     schedule: SPRING_BREAK_STRIKER_SLOTS,
     scheduleNote: 'Proposed Eastern times.',
