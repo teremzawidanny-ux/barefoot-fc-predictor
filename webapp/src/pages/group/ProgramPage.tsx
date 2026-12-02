@@ -96,6 +96,7 @@ export function ProgramPage() {
           <h2>Session options</h2>
           <dl className="facts">
             <div><dt>When</dt><dd>{current.window}</dd></div>
+            {current.venue && <div><dt>Where</dt><dd>{current.venue}</dd></div>}
             <div><dt>Price (USD)</dt><dd>{current.priceLabel}</dd></div>
             <div><dt>Group capacity</dt><dd>{current.capacity}</dd></div>
             <div><dt>Registration status</dt><dd>{registrationStatus(current)}</dd></div>

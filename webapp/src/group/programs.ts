@@ -5,6 +5,7 @@ export interface Program {
   name: string;
   division: Division;
   window: string;
+  venue?: string;
   priceLabel: string;
   capacity: string;
   fit: string;
@@ -16,6 +17,12 @@ export interface Program {
   scheduleNote?: string;
   simulatedRegistration: boolean;
 }
+
+const SUNSHINE_PARK = 'Sunshine Park, Jacksonville Beach';
+const SPRING_BREAK_STRIKER_SLOTS = [
+  { label: 'Midday group', detail: '11:30 am–2 pm daily' },
+  { label: 'Afternoon group', detail: '2:15–4:45 pm daily' },
+];
 
 export const DUVAL_SPRING_BREAK = 'March 15–19, 2027';
 export const DUVAL_CALENDAR_URL = 'https://www.duvalschools.org/page/calendar2627';
@@ -110,6 +117,7 @@ export const PROGRAMS: Program[] = [
     name: 'Summer with Coach Danny',
     division: 'Development',
     window: 'May 31–June 25, 2027',
+    venue: SUNSHINE_PARK,
     priceLabel: '$250 / block (planned)',
     capacity: '10 per group (planned)',
     fit: 'Players who want regular touches and competitive games over the summer.',
@@ -125,6 +133,7 @@ export const PROGRAMS: Program[] = [
     name: 'Sunshine Group',
     division: 'Development',
     window: 'Tue, Wed & Fri · 5–6 pm',
+    venue: SUNSHINE_PARK,
     priceLabel: '$150 / month',
     capacity: 'Group size to come',
     fit: 'Players looking for regular training in Jacksonville Beach.',
@@ -139,18 +148,19 @@ export const PROGRAMS: Program[] = [
     name: 'Saturday Skill + Speed',
     division: 'Performance',
     window: 'First & third Saturdays',
+    venue: SUNSHINE_PARK,
     priceLabel: 'Pricing to come',
     capacity: 'Group size to come',
     fit: 'Players looking to accelerate, change direction and stay in control of the ball at speed.',
     work: 'Pair quick feet and sharp changes of direction with receiving and dribbling at pace.',
     specialization: 'Speed drills lead into decisions with the ball.',
-    format: 'Recurring Saturday clinics on the first and third Saturdays of each month.',
+    format: 'Two hours per clinic on the first and third Saturdays of each month.',
     options: ['First Saturday', 'Third Saturday'],
     schedule: [
-      { label: 'First Saturday', detail: '9–10 am' },
-      { label: 'Third Saturday', detail: '9–10 am' },
+      { label: 'First Saturday', detail: '9–11 am' },
+      { label: 'Third Saturday', detail: '9–11 am' },
     ],
-    scheduleNote: 'Proposed Eastern times. Venue and opening date to come.',
+    scheduleNote: 'Proposed Eastern times. First clinic date to come.',
     simulatedRegistration: false,
   },
   {
@@ -158,18 +168,19 @@ export const PROGRAMS: Program[] = [
     name: 'Monthly Striker Clinic',
     division: 'Performance',
     window: 'First weekend of each month',
+    venue: SUNSHINE_PARK,
     priceLabel: 'Pricing to come',
     capacity: 'Group size to come',
     fit: 'Forwards and attacking players who want more repetitions in front of goal.',
     work: 'Practice creating separation, timing runs and finishing quickly under pressure.',
     specialization: 'Sessions use match situations that put the striker in position to finish.',
-    format: 'A recurring clinic on the first weekend of each month.',
+    format: 'A two-day clinic on the first weekend of each month, with 2½ hours of training each day.',
     options: ['First-weekend clinic'],
     schedule: [
-      { label: 'First-weekend Saturday', detail: '10:30 am–12:30 pm' },
-      { label: 'First-weekend Sunday', detail: '10:30 am–12:30 pm' },
+      { label: 'First-weekend Saturday', detail: '11:30 am–2 pm' },
+      { label: 'First-weekend Sunday', detail: '11:30 am–2 pm' },
     ],
-    scheduleNote: 'Proposed Eastern times. Venue and opening date to come.',
+    scheduleNote: 'Proposed Eastern times. First clinic date to come.',
     simulatedRegistration: false,
   },
   {
@@ -177,18 +188,21 @@ export const PROGRAMS: Program[] = [
     name: 'Spring Break Striker Clinics',
     division: 'Performance',
     window: DUVAL_SPRING_BREAK,
+    venue: SUNSHINE_PARK,
     priceLabel: 'Pricing to come',
     capacity: 'Group size to come',
     fit: 'Forwards and attacking players who want focused work throughout Duval spring break.',
     work: 'Get repeated chances to receive, create a shooting window and finish under pressure.',
-    specialization: 'Two clinic blocks cover all five weekdays, with a different finishing focus in each block.',
-    format: 'A three-day block Monday–Wednesday and a two-day block Thursday–Friday.',
-    options: ['March 15–17 · Three-day block', 'March 18–19 · Two-day block'],
-    schedule: [
-      { label: 'March 15–17 · Movement and finishing', detail: '1:30–3:30 pm daily' },
-      { label: 'March 18–19 · First touch and finishing under pressure', detail: '1:30–3:30 pm daily' },
+    specialization: 'The Monday–Wednesday block focuses on movement and finishing. The Thursday–Friday block adds first touch and finishing under pressure.',
+    format: 'Choose the three-day block (March 15–17) or two-day block (March 18–19), then pick a group. Both groups train for 2½ hours each day.',
+    options: [
+      'March 15–17 · Afternoon group',
+      'March 18–19 · Afternoon group',
+      'March 15–17 · Midday group',
+      'March 18–19 · Midday group',
     ],
-    scheduleNote: 'Proposed Eastern times. Venue to come.',
+    schedule: SPRING_BREAK_STRIKER_SLOTS,
+    scheduleNote: 'Proposed Eastern times.',
     simulatedRegistration: false,
   },
   {
@@ -196,6 +210,7 @@ export const PROGRAMS: Program[] = [
     name: 'Spring Break Advanced Tryout Prep Camp',
     division: 'Performance',
     window: DUVAL_SPRING_BREAK,
+    venue: SUNSHINE_PARK,
     priceLabel: 'Pricing to come',
     capacity: '12 players',
     fit: 'Competitive players preparing for club tryouts.',
@@ -203,8 +218,8 @@ export const PROGRAMS: Program[] = [
     specialization: 'The group is capped at 12 players so each player gets repeated reps and coaching feedback.',
     format: 'A five-morning camp during Duval spring break.',
     options: ['March 15–19 · Five-day camp'],
-    schedule: [{ label: 'Monday–Friday', detail: '9 am–noon daily' }],
-    scheduleNote: 'Proposed Eastern times. Venue to come.',
+    schedule: [{ label: 'Monday–Friday', detail: '8–11 am daily' }],
+    scheduleNote: 'Proposed Eastern times.',
     simulatedRegistration: false,
   },
 ];
