@@ -13,7 +13,7 @@ const NAV = [
 
 export function usePageTitle(title: string): void {
   useEffect(() => {
-    document.title = `${title} · Barefoot Football Group`;
+    document.title = `${title} · Barefoot Football Collective`;
   }, [title]);
 }
 
@@ -69,7 +69,7 @@ export function SiteHeader() {
         <img src="/barefoot-fc-logo.jpg" alt="" />
         <strong>
           Barefoot
-          <span>Football Group</span>
+          <span>Football Collective</span>
         </strong>
       </Link>
       <nav aria-label="Main navigation">
@@ -87,7 +87,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer>
-      <strong>Barefoot Football Group</strong>
+      <strong>Barefoot Football Collective</strong>
       <Link to="/archive/predictor">Archived predictor</Link>
       <span>Jacksonville, Florida · Design preview</span>
     </footer>

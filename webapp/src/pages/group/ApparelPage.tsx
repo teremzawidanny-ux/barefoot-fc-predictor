@@ -34,16 +34,16 @@ export default function ApparelPage() {
           <article>
             <figure className="apparel-photo">
               <img
-                src="/apparel/black-tracksuit.webp"
-                alt="Black Barefoot tracksuit with ivory side tape and red piping"
+                src="/apparel/first-touch-tracksuit.webp"
+                alt="Front and back of the midnight plum First Touch tracksuit with bone Barefoot Football Collective lettering"
                 width="1536"
                 height="1024"
                 loading="lazy"
                 decoding="async"
               />
             </figure>
-            <h3>Black Track Set</h3>
-            <p>Black tricot with ivory tape and red piping.</p>
+            <h3>First Touch Tracksuit</h3>
+            <p>Matte midnight plum, tonal footprints and a two-way brass zipper.</p>
           </article>
           <article>
             <figure className="apparel-photo">

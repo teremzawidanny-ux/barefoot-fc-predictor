@@ -60,7 +60,7 @@ export function GroupHomePage() {
         <DivisionArticle
           chapter="FOUNDER & DIRECTOR"
           title="Coaching with purpose"
-          text="Coach Danny founded Barefoot Football Group and leads its football development work."
+          text="Coach Danny founded Barefoot Football Collective and leads its football development work."
           href="/coaching"
           action="Coaching and methodology"
         />
@@ -166,7 +166,7 @@ export function BarefootFcPage() {
       <Hero
         kicker="BAREFOOT FC · COMMUNITY"
         title={<>Footprints<br /><em>of Change.</em></>}
-        lede="Barefoot FC is an independent community initiative supporting access to football and education. Its charitable work is managed separately from Barefoot Football Group’s training and travel programs."
+        lede="Barefoot FC is an independent community initiative supporting access to football and education. Its charitable work is managed separately from Barefoot Football Collective’s training and travel programs."
         art={(
           <figure className="crest-feature">
             <img src="/barefoot-fc-logo.jpg" alt="Original Barefoot FC crest, Footprints of Change" />
