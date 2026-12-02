@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Hero, usePageTitle } from '@/components/group/Chrome';
-import { DUVAL_CALENDAR_URL, DUVAL_SPRING_BREAK, getProgram, registrationStatus } from '@/group/programs';
+import { getProgram, registrationStatus } from '@/group/programs';
 import { useShortlist } from '@/group/useShortlist';
 import { simulateStagingAction, simulationCopy, type SimulationKind, type SimulationReceipt } from '@/group/simulation';
 
@@ -88,8 +88,8 @@ export function ProgramPage() {
             </>
           )}
           {current.scheduleNote && <p>{current.scheduleNote}</p>}
-          {current.window === DUVAL_SPRING_BREAK && (
-            <a className="textlink" href={DUVAL_CALENDAR_URL}>Duval County school calendar</a>
+          {current.schoolCalendar && (
+            <a className="textlink" href={current.schoolCalendar}>Duval County school calendar</a>
           )}
         </div>
         <aside className="booking" aria-label="Program options">

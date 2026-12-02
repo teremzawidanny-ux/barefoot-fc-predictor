@@ -6,6 +6,7 @@ export interface Program {
   division: Division;
   window: string;
   venue?: string;
+  schoolCalendar?: string;
   priceLabel: string;
   capacity: string;
   fit: string;
@@ -25,8 +26,8 @@ const SPRING_BREAK_STRIKER_SLOTS = [
   { label: 'Evening group', detail: '5–7:30 pm daily' },
 ];
 
-export const DUVAL_SPRING_BREAK = 'March 15–19, 2027';
-export const DUVAL_CALENDAR_URL = 'https://www.duvalschools.org/page/calendar2627';
+const DUVAL_SPRING_BREAK = 'March 15–19, 2027';
+const DUVAL_CALENDAR_URL = 'https://www.duvalschools.org/page/calendar2627';
 
 export const PROGRAMS: Program[] = [
   {
@@ -189,14 +190,15 @@ export const PROGRAMS: Program[] = [
     slug: 'spring-break-striker-clinics',
     name: 'Spring Break Striker Clinics',
     division: 'Performance',
-    window: DUVAL_SPRING_BREAK,
+    window: 'March 15–21, 2027',
     venue: SUNSHINE_PARK,
+    schoolCalendar: DUVAL_CALENDAR_URL,
     priceLabel: 'Pricing to come',
     capacity: 'Group size to come',
     fit: 'Forwards and attacking players who want focused work throughout Duval spring break.',
     work: 'Get repeated chances to receive, create a shooting window and finish under pressure.',
     specialization: 'The Monday–Wednesday block focuses on movement and finishing. The Thursday–Friday block adds first touch and finishing under pressure.',
-    format: 'Three groups train every day of spring break for 2½ hours each. Pick one daily time for either the three-day block (March 15–17) or the two-day block (March 18–19).',
+    format: 'Choose from three daily training times during Duval spring break (March 15–19), or choose one of two weekend clinics on March 20–21. Each group trains for 2½ hours a day.',
     options: [
       'March 15–17 · 3 days · Afternoon group',
       'March 18–19 · 2 days · Afternoon group',
@@ -204,8 +206,14 @@ export const PROGRAMS: Program[] = [
       'March 18–19 · 2 days · Midday group',
       'March 15–17 · 3 days · Evening group',
       'March 18–19 · 2 days · Evening group',
+      'March 20–21 · 2 days · Weekend midday group',
+      'March 20–21 · 2 days · Weekend afternoon group',
     ],
-    schedule: SPRING_BREAK_STRIKER_SLOTS,
+    schedule: [
+      ...SPRING_BREAK_STRIKER_SLOTS,
+      { label: 'Weekend midday group · March 20–21', detail: '11:30 am–2 pm both days' },
+      { label: 'Weekend afternoon group · March 20–21', detail: '2:15–4:45 pm both days' },
+    ],
     scheduleNote: 'Proposed Eastern times.',
     simulatedRegistration: false,
   },
@@ -215,6 +223,7 @@ export const PROGRAMS: Program[] = [
     division: 'Performance',
     window: DUVAL_SPRING_BREAK,
     venue: SUNSHINE_PARK,
+    schoolCalendar: DUVAL_CALENDAR_URL,
     priceLabel: 'Pricing to come',
     capacity: '12 players',
     fit: 'Competitive players preparing for club tryouts.',
