@@ -91,20 +91,6 @@ export const PROGRAMS: Program[] = [
 
   },
   {
-    slug: 'private-training',
-    name: 'Private & specialized training',
-    division: 'Performance',
-    window: 'By arrangement',
-    priceLabel: 'Private · $60',
-    capacity: '1 private player. Small-group cap pending.',
-    fit: 'Players with a specific technical or positional goal.',
-    work: 'Target the player’s individual priorities, such as receiving under pressure or striking on the move.',
-    specialization: 'The session is shaped around one player or a small group with a shared need.',
-    format: 'One-on-one or specialized small group. Duration and dates by arrangement.',
-    options: ['Private · $60', 'Small group · Price by inquiry'],
-
-  },
-  {
     slug: 'futsal',
     name: 'Futsal',
     division: 'Development',

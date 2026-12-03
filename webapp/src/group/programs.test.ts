@@ -6,7 +6,6 @@ test('program urls stay stable', () => {
     'skill-speed',
     'advanced-attacking',
     'striker-clinics',
-    'private-training',
     'futsal',
     'camps-development',
     'summer-with-coach-danny',

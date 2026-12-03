@@ -24,7 +24,7 @@ export function GroupHomePage() {
         <DivisionArticle
           chapter="POSITION-SPECIFIC TRAINING"
           title="Barefoot Performance"
-          text="Position-specific work, attacking clinics and individual training for competitive players."
+          text="Position-specific group training and attacking clinics for competitive players."
           href="/performance"
           action="Explore Performance"
         />
