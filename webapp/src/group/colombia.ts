@@ -15,16 +15,16 @@ export const ITINERARY: ItineraryDay[] = [
   {
     when: 'Mar 12',
     place: 'Cartagena',
-    detail: 'Morning training, city tour and local games, followed by dinner and family time.',
+    detail: 'Morning training, a city tour and two local matches, followed by dinner and family time.',
   },
   {
     when: 'Mar 13',
     place: 'Tierra Bomba and the Rosario Islands',
-    detail: 'Train and scrimmage on Tierra Bomba. A yacht outing to the islands is also planned.',
+    detail: 'A training session and scrimmage on Tierra Bomba, with a planned yacht outing to the Rosario Islands.',
   },
   {
     when: 'Mar 14',
-    place: 'Domestic transfer',
+    place: 'Cartagena to Medellín',
     detail: 'Morning practice in Cartagena, then fly to Medellín.',
   },
   {
@@ -35,7 +35,7 @@ export const ITINERARY: ItineraryDay[] = [
   {
     when: 'Mar 16',
     place: 'Tres Cruces',
-    detail: 'Hike and train at Tres Cruces, followed by afternoon matches.',
+    detail: 'Morning hike and training at Tres Cruces, followed by two proposed matches.',
   },
   {
     when: 'Mar 17',
@@ -45,6 +45,6 @@ export const ITINERARY: ItineraryDay[] = [
   {
     when: 'Mar 18',
     place: 'Departure',
-    detail: 'Depart from Medellín.',
+    detail: 'Depart from Medellín on Saturday, with Sunday available at home before school resumes.',
   },
 ];

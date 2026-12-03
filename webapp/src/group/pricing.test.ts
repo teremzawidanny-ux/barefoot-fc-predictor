@@ -16,10 +16,14 @@ test('adding a relative estimates to $3,000', () => {
   if (result.ok) expect(result.total).toBe(3000);
 });
 
-test('two children, one guardian and one relative estimate to $5,000', () => {
-  const result = estimateHousehold(2, 1, 1);
+test('two players need two guardians and with one sibling estimate to $5,500', () => {
+  expect(estimateHousehold(2, 1, 1)).toEqual({
+    ok: false,
+    message: 'Include at least one adult guardian per player.',
+  });
+  const result = estimateHousehold(2, 2, 1);
   expect(result.ok).toBe(true);
-  if (result.ok) expect(result.total).toBe(5000);
+  if (result.ok) expect(result.total).toBe(5500);
 });
 
 test('a household without a guardian gets a validation message and no estimate', () => {

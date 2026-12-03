@@ -19,6 +19,11 @@ export interface Program {
 
 }
 
+const HOLIDAY_DATES = 'December 21–23, 2026';
+const HOLIDAY_LOCATION = 'Jacksonville, FL';
+
+export const HOLIDAY_PROGRAM_SLUGS = ['advanced-attacking', 'skill-speed', 'striker-clinics'];
+
 const SUNSHINE_PARK = 'Sunshine Park, Jacksonville Beach';
 const SPRING_BREAK_STRIKER_SLOTS = [
   { label: 'Midday group', detail: '11:30 am–2 pm daily' },
@@ -34,13 +39,18 @@ export const PROGRAMS: Program[] = [
     slug: 'skill-speed',
     name: 'Holiday Skill + Speed',
     division: 'Performance',
-    window: 'Dec 21 or 22–23',
+    window: 'Dec 21 or Dec 22–23, 2026',
+    venue: HOLIDAY_LOCATION,
     priceLabel: '$60 / $100',
     capacity: '10 per group',
     fit: 'Competitive players working on quick feet and control at speed.',
     work: 'Practice accelerating after a touch, changing direction, and getting the ball out of your feet before pressure arrives.',
     specialization: 'Speed work is paired with decisions on the ball.',
-    format: 'One or two afternoons, 2–3 pm',
+    format: 'Choose Monday as a single session or Tuesday and Wednesday as a two-day clinic.',
+    schedule: [
+      { label: 'Mon, Dec 21', detail: '2–3 pm' },
+      { label: 'Tue–Wed, Dec 22–23', detail: '2–3 pm both days' },
+    ],
     options: ['Dec 21 · $60', 'Dec 22–23 · $100'],
 
   },
@@ -48,13 +58,18 @@ export const PROGRAMS: Program[] = [
     slug: 'advanced-attacking',
     name: 'Advanced Attacking',
     division: 'Performance',
-    window: 'Dec 21–23',
+    window: HOLIDAY_DATES,
+    venue: HOLIDAY_LOCATION,
     priceLabel: '$175',
     capacity: '12 players',
     fit: 'Competitive players ready for opposed attacking work.',
     work: 'Work on timing runs behind defenders, combining near the box, and choosing when to pass or finish.',
     specialization: 'A scrimmage follows the training so players can try those decisions under pressure.',
-    format: 'Three mornings. Training 10 am–noon, scrimmage noon–1 pm.',
+    format: 'A three-day clinic with a coached session and a daily scrimmage.',
+    schedule: [
+      { label: 'Training', detail: '10 am–noon daily' },
+      { label: 'Scrimmage', detail: 'Noon–1 pm daily' },
+    ],
     options: ['Dec 21–23 · $175'],
 
   },
@@ -62,14 +77,17 @@ export const PROGRAMS: Program[] = [
     slug: 'striker-clinics',
     name: 'Holiday Striker Clinics',
     division: 'Performance',
-    window: 'Dec 21–23, 2026',
+    window: HOLIDAY_DATES,
+    venue: HOLIDAY_LOCATION,
     priceLabel: '$125 / $175',
     capacity: 'Up to 9 players',
     fit: 'Forwards and attacking players seeking position-specific practice.',
     work: 'Work on movement across a defender, setting up the first touch, and finishing from different angles.',
     specialization: 'The work is organized around chances a striker sees in a match.',
-    format: 'Two- and three-day options during the December 21–23 block, 3–5:30 pm daily.',
-    options: ['Two-day proposal · $125', 'Three-day proposal · $175'],
+    format: 'Choose two or three afternoons during the holiday clinic block.',
+    schedule: [{ label: 'Dec 21–23', detail: '3–5:30 pm daily' }],
+    scheduleNote: 'The two-day format’s specific dates are to be confirmed.',
+    options: ['Two-day clinic · $125', 'Three-day clinic · $175'],
 
   },
   {

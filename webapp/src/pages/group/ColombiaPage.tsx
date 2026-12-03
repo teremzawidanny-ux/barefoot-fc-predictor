@@ -23,7 +23,7 @@ export function ColombiaPage() {
         <div className="editorial">
           <h2>Proposed itinerary</h2>
           <p className="provisional">
-            Dates, opponents and excursions are subject to confirmation with local partners.
+            The itinerary is provisional. Local match schedules, outing times and suppliers are subject to confirmation.
           </p>
           {ITINERARY.map((day) => (
             <article className="itinerary" key={`${day.when}-${day.place}`}>
@@ -37,7 +37,7 @@ export function ColombiaPage() {
           <h2>Package planning</h2>
           <h3>Proposed inclusions</h3>
           <p>
-            Football sessions and match arrangements, family accommodation in both regions, scheduled domestic flight and ground transfers, and meals served at the villas.
+            Training and matches, group lodging, the Cartagena-to-Medellín flight, ground transfers, villa meals, scheduled excursions and local security.
           </p>
           <h3>Family-arranged expenses</h3>
           <p>
@@ -45,7 +45,7 @@ export function ColombiaPage() {
           </p>
           <h3>Family participation</h3>
           <p>
-            Every participating child needs an accompanying parent or approved adult guardian. Lodging options, guardian approvals and supervision arrangements require confirmation before booking.
+            The proposed group has room for 16 players. Plan for one parent or approved adult guardian per player. Siblings can join at the accompanying family rate.
           </p>
           <h3>Optional parent outing</h3>
           <p>A Chiva evening for parents depends on transport and player supervision arrangements.</p>

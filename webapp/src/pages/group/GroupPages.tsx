@@ -51,8 +51,8 @@ export function GroupHomePage() {
       <section className="apparel-teaser" aria-labelledby="apparel-teaser-title">
         <div>
           <div className="chapter">BAREFOOT APPAREL</div>
-          <h2 id="apparel-teaser-title">The Redline Tracksuit</h2>
-          <p>Explore the racing-red tracksuit and six youth training top concepts.</p>
+          <h2 id="apparel-teaser-title">Kits and tracksuits</h2>
+          <p>Explore the tracksuit collection, youth training tops and collared academy kits.</p>
         </div>
         <Link className="btn" to="/apparel">Explore apparel</Link>
       </section>

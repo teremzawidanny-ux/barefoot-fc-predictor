@@ -31,6 +31,9 @@ export function estimateHousehold(children: number, guardians: number, relatives
   if (!isWhole(children, 1) || !isWhole(relatives, 0)) {
     return { ok: false, message: 'Enter valid whole household counts.' };
   }
+  if (guardians < children) {
+    return { ok: false, message: 'Include at least one adult guardian per player.' };
+  }
   const total = children * PLAYER_USD + (guardians + relatives) * ACCOMPANYING_USD;
   if (!Number.isSafeInteger(total)) {
     return { ok: false, message: 'Enter valid whole household counts.' };

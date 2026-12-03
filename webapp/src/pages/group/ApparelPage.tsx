@@ -1,6 +1,22 @@
 import { usePageTitle } from '@/components/group/Chrome';
 import './apparel.css';
 
+const TRACKSUITS = [
+  { name: 'First Touch', asset: 'first-touch', detail: 'Midnight plum with bone lettering and tonal footprints.' },
+  { name: 'Bone', asset: 'courtside', detail: 'Bone with dark sleeves and red trim.' },
+  { name: 'Cartagena', asset: 'cartagena', detail: 'Turquoise with orange, navy and ivory panels.' },
+  { name: 'Forest Green', asset: 'touchline', detail: 'Forest-green velour with contrast stripes.' },
+  { name: 'After Dark', asset: 'midnight', detail: 'Charcoal with a reflective finish and tonal graphics.' },
+];
+
+function ConceptPhoto({ asset, description }: { asset: string; description: string }) {
+  return (
+    <figure className="apparel-photo">
+      <img src={`/apparel/${asset}.webp`} alt={description} width="1536" height="1024" loading="lazy" decoding="async" />
+    </figure>
+  );
+}
+
 export default function ApparelPage() {
   usePageTitle('Apparel');
 
@@ -36,7 +52,7 @@ export default function ApparelPage() {
             src="/apparel/youth-training-tops.webp"
             alt="Three Barefoot youth training tops in red with checkerboard shoulders, black with a tonal footprint, and bone with red piping"
             width="1536"
-            height="760"
+            height="1024"
             loading="lazy"
             decoding="async"
           />
@@ -51,7 +67,7 @@ export default function ApparelPage() {
             src="/apparel/youth-training-tops-club.webp"
             alt="Three Barefoot training tops with a red chest band, an offset black panel on bone, and black shoulders on tonal red"
             width="1536"
-            height="760"
+            height="1024"
             loading="lazy"
             decoding="async"
           />
@@ -62,21 +78,35 @@ export default function ApparelPage() {
           <li><strong>Red Jacquard</strong><span>Red / black</span></li>
         </ul>
       </section>
-      <section className="apparel-range" aria-labelledby="apparel-range-title">
-        <h2 id="apparel-range-title">First Touch Tracksuit</h2>
-        <div className="apparel-feature">
+      <section className="apparel-range" aria-labelledby="kit-title">
+        <h2 id="kit-title">Academy kits and training tops</h2>
+        <div className="concept-grid">
           <article>
-            <figure className="apparel-photo">
-              <img
-                src="/apparel/first-touch-tracksuit.webp"
-                alt="Front and back of the midnight plum First Touch tracksuit with bone Barefoot Football Collective lettering"
-                width="1536"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <p>Matte midnight plum, tonal footprints and a two-way brass zipper.</p>
+            <ConceptPhoto asset="academy-collared-kits" description="Three collared Barefoot football kits in red, black and bone" />
+            <h3>Collared academy kits</h3>
+            <p>Three collared designs in Barefoot red, black and bone.</p>
+          </article>
+          <article>
+            <ConceptPhoto asset="bold-training-tops" description="Youth tops with red checkerboard, blue and lime lightning graphics, and orange waves" />
+            <h3>Graphic training tops</h3>
+            <p>Red checkerboard, blue and lime lightning, and orange waves.</p>
+          </article>
+        </div>
+      </section>
+      <section className="apparel-range" aria-labelledby="apparel-range-title">
+        <h2 id="apparel-range-title">Tracksuit collection</h2>
+        <div className="concept-grid">
+          {TRACKSUITS.map(({ name, asset, detail }) => (
+            <article key={asset}>
+              <ConceptPhoto asset={`${asset}-tracksuit`} description={`Front and back of the ${name} tracksuit concept. ${detail}`} />
+              <h3>{name}</h3>
+              <p>{detail}</p>
+            </article>
+          ))}
+          <article>
+            <ConceptPhoto asset="jacket-interiors" description="Inside views of all six tracksuit jackets, showing the linings and pockets" />
+            <h3>Jacket interiors</h3>
+            <p>Linings and inside pockets across the collection.</p>
           </article>
         </div>
       </section>

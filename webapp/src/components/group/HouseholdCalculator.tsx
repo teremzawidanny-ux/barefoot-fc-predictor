@@ -49,7 +49,7 @@ export function HouseholdCalculator() {
         </button>
         <h2 id="panel-title">Household estimate</h2>
         <p>
-          Count approved adult guardians and other relatives separately. One guardian can accompany multiple children in the same household for this estimate.
+          Include one parent or approved adult guardian per participating player. Count siblings and other accompanying relatives separately.
         </p>
         <form id="household" onSubmit={(event) => event.preventDefault()} onInput={onInput}>
           <div className="household-fields">
