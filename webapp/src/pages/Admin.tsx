@@ -483,7 +483,7 @@ export default function Admin() {
             You need admin access to view this page.
           </p>
           <Button asChild variant="outline" className="border-stripe text-foreground hover:bg-field font-body">
-            <Link to="/">Back to Home</Link>
+            <Link to="/archive/predictor">Back to Predictor</Link>
           </Button>
         </div>
       </div>
@@ -496,7 +496,7 @@ export default function Admin() {
     <div className="min-h-screen bg-pitch px-4 py-8">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center gap-4 mb-8">
-          <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors">
+          <Link to="/archive/predictor" className="text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft size={20} />
           </Link>
           <div>

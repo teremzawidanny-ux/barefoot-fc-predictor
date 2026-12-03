@@ -1,5 +1,9 @@
 # Deployment Guide — Barefoot FC World Cup Predictor
 
+The branch `dev/barefoot-football-group` is a staging site for Barefoot Football Group. Do not promote it to production, do not point it at the production database, and do not change DNS for barefootfcworldcup.com from this branch. Predictor calls stay on a device fixture unless `VITE_PREDICTOR_LIVE=true` and `VITE_BACKEND_URL` both refer to a non-production API.
+
+The notes below describe the existing predictor deployment. They are not instructions to replace that production app with the group staging site.
+
 ## Architecture
 
 - **Frontend:** Vercel (static React build)

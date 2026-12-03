@@ -1,0 +1,120 @@
+.bfg .apparel {
+  margin: 0 5% 56px;
+}
+
+.bfg .apparel-lead {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  margin: clamp(26px, 5vw, 72px) 0 45px;
+}
+
+.bfg .apparel-lead h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(48px, 7.5vw, 108px);
+  line-height: .91;
+  letter-spacing: -.07em;
+}
+
+.bfg .apparel-lead h1 em {
+  color: #922b23;
+}
+
+.bfg .apparel-intro > p {
+  max-width: 38ch;
+}
+
+.bfg .apparel-details {
+  margin: 22px 0 12px;
+}
+
+.bfg .apparel-details > div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #b8b3a5;
+}
+
+.bfg .apparel-details dt {
+  font-weight: 700;
+}
+
+.bfg .apparel-details dd {
+  margin: 0;
+}
+
+.bfg .apparel-status {
+  color: #665d51;
+  font-size: 14px;
+}
+
+.bfg .apparel-photo {
+  margin: 0;
+  background: #e5d6c5;
+}
+
+.bfg .apparel-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bfg .apparel-range {
+  padding-top: 24px;
+  border-top: 1px solid #b8b3a5;
+  margin-bottom: 42px;
+}
+
+.bfg .concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 18px;
+  margin-top: 20px;
+}
+
+.bfg .concept-grid h3 {
+  font: 400 clamp(22px, 3vw, 30px)/1.15 Georgia, serif;
+  margin: 10px 0 4px;
+}
+
+@media (max-width: 680px) {
+  .bfg .apparel-lead,
+  .bfg .concept-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bfg .apparel-hero-photo {
+    grid-row: 1;
+  }
+}
+
+.bfg .training-tops > p {
+  margin: 8px 0 16px;
+}
+
+.bfg .training-colorways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.bfg .training-colorways li {
+  padding: 10px 0;
+  border-bottom: 1px solid #b8b3a5;
+  text-align: center;
+}
+
+.bfg .training-colorways span {
+  display: block;
+  color: #665d51;
+  font-size: .875rem;
+}
+
+.bfg .training-colorways + .apparel-photo {
+  margin-top: 24px;
+}

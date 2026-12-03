@@ -1,5 +1,7 @@
 # Vibecode Workspace
 
+This repository is the existing Barefoot FC World Cup Predictor. Barefoot Football Group staging reuses it. Do not delete the predictor, do not start a second app, and do not treat the current pages as disposable placeholders. Predictor routes stay. New commercial and family data stays in fixtures on the staging branch and must not be written to the predictor database. barefootfcworldcup.com stays on the current production app until a separate, explicit promotion.
+
 This workspace contains a mobile app and backend server.
 
 <projects>
